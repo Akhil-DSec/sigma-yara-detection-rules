@@ -1,0 +1,47 @@
+title: Beaconing to External Host
+id: 864dd710-35a6-4fcb-9356-b78812f7682b
+status: test
+description: Detects a high count of small, regular outbound firewall connections from one internal host to a single external IP, consistent with command-and-control beaconing. Mirrors SOC Sentinel rule R06 (beaconing/C2 heartbeat).
+references:
+    - https://github.com/Akhil-DSec/soc-sentinel
+author: Akhil Reddy
+date: 2026/12/09
+modified: 2026/12/09
+tags:
+    - attack.command_and_control
+    - attack.t1071.001
+logsource:
+    product: firewall
+detection:
+    selection:
+        event_type: 'network'
+        action: 'allow'
+        bytes_out|lte: 10240
+    condition: selection
+falsepositives:
+    - Legitimate polling services and software update checkers
+    - NTP and telemetry agents with regular short intervals
+level: high
+---
+title: Beaconing to External Host - Correlation
+id: 80366ed6-2086-4840-b6b4-045ce0ebc6a6
+status: test
+description: "Correlation for Beaconing to External Host: fires when the referenced rule matches more than 20 times for one source/destination IP pair within 10 minutes."
+references:
+    - https://github.com/Akhil-DSec/soc-sentinel
+author: Akhil Reddy
+date: 2026/12/09
+modified: 2026/12/09
+tags:
+    - attack.command_and_control
+    - attack.t1071.001
+correlation:
+    type: event_count
+    rules:
+        - 864dd710-35a6-4fcb-9356-b78812f7682b
+    group-by:
+        - src_ip
+        - dst_ip
+    timespan: 10m
+    condition:
+        gte: 21

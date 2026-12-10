@@ -1,0 +1,46 @@
+title: TCP Port Scan
+id: 5722ff54-b1fd-43cc-a684-a1422f3cedcd
+status: test
+description: Detects a single source IP contacting an unusually high number of distinct destination ports on one host within a short window, consistent with a TCP port scan during reconnaissance. Mirrors SOC Sentinel rule R07 (port scan).
+references:
+    - https://github.com/Akhil-DSec/soc-sentinel
+author: Akhil Reddy
+date: 2026/12/09
+modified: 2026/12/09
+tags:
+    - attack.reconnaissance
+    - attack.t1595.001
+logsource:
+    product: firewall
+detection:
+    selection:
+        event_type: 'network'
+        action: 'deny'
+    condition: selection
+falsepositives:
+    - Network scanners and asset-discovery tools
+    - Misconfigured applications probing many ports on startup
+level: medium
+---
+title: TCP Port Scan - Correlation
+id: 7da01eb8-e91e-435c-b8d5-f5ac72383561
+status: test
+description: "Correlation for TCP Port Scan: fires when the referenced rule matches against more than 20 distinct destination ports for one source IP within 5 minutes."
+references:
+    - https://github.com/Akhil-DSec/soc-sentinel
+author: Akhil Reddy
+date: 2026/12/09
+modified: 2026/12/09
+tags:
+    - attack.reconnaissance
+    - attack.t1595.001
+correlation:
+    type: value_count
+    rules:
+        - 5722ff54-b1fd-43cc-a684-a1422f3cedcd
+    group-by:
+        - src_ip
+    timespan: 5m
+    condition:
+        gte: 21
+        field: dst_port

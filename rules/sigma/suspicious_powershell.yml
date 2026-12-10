@@ -1,0 +1,42 @@
+title: Suspicious PowerShell Execution
+id: 849fd265-704a-4a11-9dc1-287b70b99cc3
+status: test
+description: Detects PowerShell invocations using obfuscation and download-cradle indicators commonly seen in initial access and execution, including encoded commands, bypassed execution policy, and in-memory download-and-execute patterns.
+references:
+    - https://github.com/Akhil-DSec/soc-sentinel
+author: Akhil Reddy
+date: 2026/12/09
+modified: 2026/12/09
+tags:
+    - attack.execution
+    - attack.t1059.001
+    - attack.defense_evasion
+    - attack.t1140
+logsource:
+    product: windows
+    service: powershell
+detection:
+    selection_encoded:
+        Image|endswith: '\powershell.exe'
+        CommandLine|contains:
+            - ' -enc '
+            - ' -EncodedCommand '
+            - 'FromBase64String'
+    selection_cradle:
+        Image|endswith: '\powershell.exe'
+        CommandLine|contains:
+            - 'Invoke-Expression'
+            - 'IEX('
+            - 'DownloadString'
+            - 'Net.WebClient'
+    selection_bypass:
+        Image|endswith: '\powershell.exe'
+        CommandLine|contains:
+            - ' -ExecutionPolicy Bypass'
+            - ' -WindowStyle Hidden'
+            - ' -nop '
+    condition: 1 of selection_*
+falsepositives:
+    - Legitimate admin scripts using encoded commands or remote download
+    - Software deployment tools invoking PowerShell with bypass flags
+level: high

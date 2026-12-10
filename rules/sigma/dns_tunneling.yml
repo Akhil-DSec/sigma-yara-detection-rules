@@ -1,0 +1,49 @@
+title: DNS Tunneling via Long Queries
+id: b10dfa68-b2d8-4467-ba34-5e532e543625
+status: test
+description: Detects DNS queries with unusually long query names, consistent with DNS tunneling for data exfiltration or covert C2. Mirrors SOC Sentinel rule R08 (DNS tunnelling).
+references:
+    - https://github.com/Akhil-DSec/soc-sentinel
+author: Akhil Reddy
+date: 2026/12/09
+modified: 2026/12/09
+tags:
+    - attack.command_and_control
+    - attack.t1071.004
+    - attack.exfiltration
+    - attack.t1048.003
+logsource:
+    product: dns
+detection:
+    selection:
+        event_type: 'dns'
+        query_length|gt: 60
+    condition: selection
+falsepositives:
+    - Long legitimate hostnames from cloud services and CDNs
+    - DNS-based service discovery with high query rates
+level: high
+---
+title: DNS Tunneling via Long Queries - Correlation
+id: 3504cd28-8e56-40dd-8761-8e585af5150e
+status: test
+description: "Correlation for DNS Tunneling via Long Queries: fires when the referenced rule matches 5 or more times for one query domain within 5 minutes."
+references:
+    - https://github.com/Akhil-DSec/soc-sentinel
+author: Akhil Reddy
+date: 2026/12/09
+modified: 2026/12/09
+tags:
+    - attack.command_and_control
+    - attack.t1071.004
+    - attack.exfiltration
+    - attack.t1048.003
+correlation:
+    type: event_count
+    rules:
+        - b10dfa68-b2d8-4467-ba34-5e532e543625
+    group-by:
+        - query_domain
+    timespan: 5m
+    condition:
+        gte: 5

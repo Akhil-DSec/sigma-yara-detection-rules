@@ -1,0 +1,10 @@
+# SYNTHETIC SAMPLE - invented for lab testing only. Not a real tunnel.
+# Created to exercise the DNS_Tunneling_Indicators YARA rule.
+
+2026-12-09T08:20:01Z dns query client=10.0.1.15 qname=MFRGGZDFMZTWQ2LKNNWG23TPOJQXE4A7N5XG2ZDPOJ2W2LTPOJUW4ZDPOJQXE4A7N5XG2ZD.example.invalid qtype=A
+2026-12-09T08:20:02Z dns query client=10.0.1.15 qname=NBSWY3DPEB3W64TMMQ7GQ5DBN5XG2ZDPOJ2W2LTPOJUW4ZDPOJQXE4A7N5XG2ZDPOJ2W2LTPOJ.example.invalid qtype=TXT
+2026-12-09T08:20:03Z dns query client=10.0.1.15 qname=MFRGGZDFMZTWQ2LKNNWG23TPOJQXE4A7N5XG2ZDPOJ2W2LTPOJUW4ZDPOJQXE4A7N5XG2ZD.example.invalid qtype=A
+2026-12-09T08:20:04Z dns query client=10.0.1.15 qname=NBSWY3DPEB3W64TMMQ7GQ5DBN5XG2ZDPOJ2W2LTPOJUW4ZDPOJQXE4A7N5XG2ZDPOJ2W2LTPOJ.example.invalid qtype=TXT
+# operator note: dnscat2 session observed - dnscat2 client beaconing to example.invalid
+# iodine tunnel established, data exfiltrated over TXT record queries
+# dns2tcp fallback configured; OzymanDNS and Heyoka seen in related lab captures

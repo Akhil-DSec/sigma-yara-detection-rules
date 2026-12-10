@@ -1,0 +1,8 @@
+// Converted from rules/sigma/ssh_brute_force.yml
+// Backend: pySigma SplunkBackend (pysigma-backend-splunk)
+event_type="auth" action="failure" service="ssh"
+
+| bin _time span=5m
+| stats count as event_count by _time src_ip
+
+| search event_count >= 11

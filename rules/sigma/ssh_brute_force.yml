@@ -1,0 +1,47 @@
+title: Brute-Force SSH Authentication
+id: f7f54955-0e3d-4b5c-b735-7be9b44ce8e9
+status: test
+description: Detects a high volume of failed SSH authentication attempts from a single source IP within a short window, consistent with a brute-force password-guessing attack. Mirrors SOC Sentinel rule R02 (brute force).
+references:
+    - https://github.com/Akhil-DSec/soc-sentinel
+author: Akhil Reddy
+date: 2026/12/09
+modified: 2026/12/09
+tags:
+    - attack.credential_access
+    - attack.t1110.001
+logsource:
+    product: linux
+    service: sshd
+detection:
+    selection:
+        event_type: 'auth'
+        action: 'failure'
+        service: 'ssh'
+    condition: selection
+falsepositives:
+    - Vulnerability scanners and misconfigured automation retrying credentials
+    - Users with stale saved credentials on a shared jump host
+level: high
+---
+title: Brute-Force SSH Authentication - Correlation
+id: 89fc3364-92bc-474c-90de-33af8f848687
+status: test
+description: "Correlation for Brute-Force SSH Authentication: fires when the referenced rule matches more than 10 times for one source IP within 5 minutes."
+references:
+    - https://github.com/Akhil-DSec/soc-sentinel
+author: Akhil Reddy
+date: 2026/12/09
+modified: 2026/12/09
+tags:
+    - attack.credential_access
+    - attack.t1110.001
+correlation:
+    type: event_count
+    rules:
+        - f7f54955-0e3d-4b5c-b735-7be9b44ce8e9
+    group-by:
+        - src_ip
+    timespan: 5m
+    condition:
+        gte: 11

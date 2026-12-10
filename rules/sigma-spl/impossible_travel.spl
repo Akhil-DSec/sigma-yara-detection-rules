@@ -1,0 +1,3 @@
+// Converted from rules/sigma/impossible_travel.yml
+// Backend: pySigma SplunkBackend (pysigma-backend-splunk)
+event_type="auth" action="success" (geo IN ("*RU*", "*KP*", "*IR*", "*CN*", "*NG*")) NOT src_ip="10.*"

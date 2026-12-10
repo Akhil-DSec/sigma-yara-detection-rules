@@ -1,0 +1,8 @@
+// Converted from rules/sigma/port_scan.yml
+// Backend: pySigma SplunkBackend (pysigma-backend-splunk)
+event_type="network" action="deny"
+
+| bin _time span=5m
+| stats dc(dst_port) as value_count by _time src_ip
+
+| search value_count >= 21

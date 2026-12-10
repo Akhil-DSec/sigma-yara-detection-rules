@@ -1,0 +1,41 @@
+title: Impossible Travel - Login from Unusual Geography
+id: 52ea93c2-9f3f-4bb7-97be-25eb5bab3ee0
+status: experimental
+description: >
+    Sigma cannot express "two logins from different geographies within an
+    hour" as a single correlation, so this rule is the adapted form used in
+    SOC Sentinel rule R05 (impossible travel): a successful authentication
+    from a geography outside the user's home region, which is the
+    single-event signal an analyst triages first. A production deployment
+    should pair it with a stateful correlation (two successful logins for
+    one user from different geos < 60 minutes apart) in the SIEM.
+references:
+    - https://github.com/Akhil-DSec/soc-sentinel
+author: Akhil Reddy
+date: 2026/12/09
+modified: 2026/12/09
+tags:
+    - attack.initial_access
+    - attack.t1078
+logsource:
+    product: linux
+    service: sshd
+detection:
+    selection:
+        event_type: 'auth'
+        action: 'success'
+        geo|contains:
+            - 'RU'
+            - 'KP'
+            - 'IR'
+            - 'CN'
+            - 'NG'
+    filter_home_vpn:
+        # startswith, not cidr: the Splunk backend renders cidr as a literal
+        # string match, which never matches a real IP; "10." is the /8 prefix.
+        src_ip|startswith: '10.'
+    condition: selection and not filter_home_vpn
+falsepositives:
+    - Legitimate travel and remote workers logging in abroad
+    - VPN exit nodes geolocated to a different country
+level: medium

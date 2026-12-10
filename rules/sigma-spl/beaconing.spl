@@ -1,0 +1,8 @@
+// Converted from rules/sigma/beaconing.yml
+// Backend: pySigma SplunkBackend (pysigma-backend-splunk)
+event_type="network" action="allow" bytes_out<=10240
+
+| bin _time span=10m
+| stats count as event_count by _time src_ip dst_ip
+
+| search event_count >= 21

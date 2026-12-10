@@ -1,0 +1,8 @@
+# Benign notes file - synthetic lab sample.
+# SOC lab runbook notes, 2026-12-09.
+
+- Rotate the lab firewall admin password every 30 days.
+- Review the blocked-connections report each Monday morning.
+- The backup job runs at 02:00 and writes to the lab NAS.
+- Remind the team: never paste real credentials into tickets.
+- Next tabletop exercise is scheduled for Friday at 14:00.

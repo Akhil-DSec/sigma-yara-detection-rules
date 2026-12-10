@@ -1,0 +1,3 @@
+// Converted from rules/sigma/suspicious_powershell.yml
+// Backend: pySigma SplunkBackend (pysigma-backend-splunk)
+(Image="*\\powershell.exe" (CommandLine IN ("* -enc *", "* -EncodedCommand *", "*FromBase64String*"))) OR (Image="*\\powershell.exe" (CommandLine IN ("*Invoke-Expression*", "*IEX(*", "*DownloadString*", "*Net.WebClient*"))) OR (Image="*\\powershell.exe" (CommandLine IN ("* -ExecutionPolicy Bypass*", "* -WindowStyle Hidden*", "* -nop *")))

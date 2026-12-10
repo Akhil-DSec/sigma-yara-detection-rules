@@ -1,0 +1,8 @@
+# Benign DNS log - synthetic lab sample.
+# Normal resolver traffic from the lab network, 2026-12-09.
+
+2026-12-09T09:00:01Z dns query client=10.0.1.20 qname=www.example.com qtype=A
+2026-12-09T09:00:02Z dns query client=10.0.1.20 qname=updates.vendor.example qtype=A
+2026-12-09T09:00:03Z dns query client=10.0.1.21 qname=mail.labdomain.local qtype=MX
+2026-12-09T09:00:04Z dns query client=10.0.1.20 qname=ntp.pool.example qtype=A
+2026-12-09T09:00:05Z dns query client=10.0.1.22 qname=intranet.labdomain.local qtype=A
